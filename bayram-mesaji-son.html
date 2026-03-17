@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayram Mesajı ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#020617;--navy2:#0F172A;
+  --gold:#FBBF24;--gold2:#F59E0B;--gold3:#D97706;
+  --gd:rgba(251,191,36,.18);--gg:rgba(251,191,36,.30);--gr:rgba(251,191,36,.12);
+  --sf:rgba(255,255,255,.052);--sfh:rgba(255,255,255,.085);
+  --bd:rgba(255,255,255,.09);--bdg:rgba(251,191,36,.44);
+  --th:#ffffff;--tb:#e5e7eb;--tm:#9ca3af;--tl:#374151;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;color:var(--tb);background:var(--navy);}
+
+/* BG */
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 12% 10%,rgba(251,191,36,.07) 0%,transparent 52%),radial-gradient(ellipse 55% 45% at 88% 90%,rgba(251,191,36,.06) 0%,transparent 50%),linear-gradient(168deg,#020617 0%,#06111f 44%,#0F172A 100%);}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(251,191,36,.024) 1px,transparent 1px),linear-gradient(90deg,rgba(251,191,36,.024) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 30%,transparent 100%);}
+.bg-sp{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle 1px at 9% 13%,rgba(251,191,36,.62) 0%,transparent 1px),radial-gradient(circle 1px at 73% 8%,rgba(255,255,255,.42) 0%,transparent 1px),radial-gradient(circle 1px at 34% 41%,rgba(255,255,255,.26) 0%,transparent 1px),radial-gradient(circle 1px at 89% 27%,rgba(251,191,36,.52) 0%,transparent 1px),radial-gradient(circle 1px at 57% 76%,rgba(255,255,255,.32) 0%,transparent 1px),radial-gradient(circle 1px at 6% 83%,rgba(255,255,255,.22) 0%,transparent 1px),radial-gradient(circle 1px at 94% 61%,rgba(251,191,36,.44) 0%,transparent 1px),radial-gradient(circle 1.5px at 46% 17%,rgba(255,255,255,.40) 0%,transparent 1.5px),radial-gradient(circle 1px at 21% 92%,rgba(255,255,255,.20) 0%,transparent 1px),radial-gradient(circle 1px at 77% 52%,rgba(251,191,36,.36) 0%,transparent 1px),radial-gradient(circle 1px at 16% 59%,rgba(255,255,255,.19) 0%,transparent 1px),radial-gradient(circle 1.5px at 91% 18%,rgba(255,255,255,.38) 0%,transparent 1.5px);}
+.blob{position:fixed;border-radius:50%;pointer-events:none;filter:blur(88px);z-index:0;animation:blobPulse 14s ease-in-out infinite;}
+.b1{width:560px;height:560px;background:rgba(30,58,138,.30);top:-200px;left:-200px;animation-delay:0s;}
+.b2{width:460px;height:460px;background:rgba(30,58,138,.24);bottom:-170px;right:-170px;animation-delay:7s;}
+.b3{width:300px;height:300px;background:rgba(251,191,36,.052);top:36%;left:1%;animation-delay:3.5s;}
+.b4{width:260px;height:260px;background:rgba(251,191,36,.044);top:9%;right:2%;animation-delay:10s;}
+@keyframes blobPulse{0%,100%{transform:scale(1) translateY(0);}50%{transform:scale(1.055) translateY(-16px);}}
+#stars-canvas,#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:1;width:100%;height:100%;}
+
+/* FORM PAGE */
+#form-page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.2rem 4rem;}
+.card{background:var(--sf);backdrop-filter:blur(32px) saturate(130%);-webkit-backdrop-filter:blur(32px) saturate(130%);border:1px solid var(--bd);border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.6),0 4px 16px rgba(0,0,0,.38),0 0 44px rgba(251,191,36,.10);padding:2.8rem 2.2rem;width:100%;max-width:480px;text-align:center;animation:cardIn .65s cubic-bezier(.16,1,.3,1) both;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.55),transparent);}
+.card::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60%;height:160px;background:radial-gradient(ellipse at 50% 100%,rgba(251,191,36,.065),transparent 70%);pointer-events:none;}
+@keyframes cardIn{from{opacity:0;transform:scale(.92) translateY(28px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.card-moon{position:absolute;top:6px;right:18px;font-size:1.35rem;opacity:.52;animation:moonFloat 6s ease-in-out infinite;}
+@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-7px) rotate(6deg);}}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--th);margin-bottom:.35rem;line-height:1.15;}
+.card-title span{background:linear-gradient(135deg,#fbbf24,#fde68a,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.card-sub{font-size:.88rem;color:var(--tm);margin-bottom:2rem;}
+.field-label{display:block;text-align:left;font-size:.7rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.44rem;}
+.text-input{width:100%;padding:.88rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:12px;font-size:.96rem;font-family:'Inter',sans-serif;color:var(--th);outline:none;transition:border-color .22s,box-shadow .22s,background .22s;margin-bottom:1.6rem;caret-color:var(--gold);}
+.text-input:focus{border-color:var(--gold);background:rgba(251,191,36,.065);box-shadow:0 0 0 4px var(--gr);}
+.text-input::placeholder{color:var(--tl);}
+.section-label{text-align:left;font-size:.7rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;}
+.msg-list{display:flex;flex-direction:column;gap:.58rem;margin-bottom:1.8rem;}
+.msg-card{display:flex;align-items:flex-start;gap:.82rem;padding:.95rem 1.05rem;border-radius:14px;cursor:pointer;background:var(--sf);border:1px solid var(--bd);text-align:left;user-select:none;transition:border-color .24s,background .24s,transform .22s,box-shadow .24s;}
+.msg-card:hover{border-color:rgba(251,191,36,.38);background:var(--sfh);transform:translateY(-2px) scale(1.005);box-shadow:0 8px 26px rgba(251,191,36,.09);}
+.msg-card.active{border-color:var(--gold);background:var(--gd);box-shadow:0 0 0 3px var(--gr),0 8px 26px rgba(251,191,36,.13);transform:scale(1.012);}
+.radio-ring{width:19px;height:19px;min-width:19px;border-radius:50%;border:2px solid rgba(251,191,36,.36);display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .22s;}
+.msg-card.active .radio-ring{border-color:var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 0 3px var(--gr);}
+.radio-dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity .2s;}
+.msg-card.active .radio-dot{opacity:1;}
+.msg-body{font-size:.88rem;color:var(--tb);line-height:1.6;}
+
+/* BUTTONS */
+.btn-gold{width:100%;padding:.92rem 1.5rem;background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 55%,var(--gold2) 100%);background-size:200% 100%;border:none;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-size:.98rem;font-weight:600;color:#1a0f00;letter-spacing:.01em;box-shadow:0 8px 30px rgba(251,191,36,.40);transition:transform .22s,box-shadow .22s,background-position .4s;position:relative;overflow:hidden;}
+.btn-gold:hover{transform:translateY(-3px) scale(1.01);background-position:right center;box-shadow:0 14px 40px rgba(251,191,36,.56),0 0 28px rgba(251,191,36,.22);}
+.btn-gold:active{transform:scale(.97);}
+.btn-outline{width:100%;padding:.86rem 1.5rem;background:var(--sf);border:1px solid var(--bdg);border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;color:var(--gold);transition:transform .2s,box-shadow .2s,background .2s;}
+.btn-outline:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--gg);background:var(--gd);}
+.btn-outline:active{transform:scale(.97);}
+.btn-wa{width:100%;padding:.86rem 1.5rem;background:linear-gradient(135deg,#25d366,#16a34a);border:none;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;gap:.48rem;box-shadow:0 6px 22px rgba(37,211,102,.28);transition:transform .2s,box-shadow .2s,filter .2s;}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.42);filter:brightness(1.06);}
+.btn-wa:active{transform:scale(.97);}
+.link-result{display:none;margin-top:.9rem;animation:riseUp .4s ease both;}
+/* custom message */
+.msg-card.custom-card{flex-direction:column;gap:.55rem;}
+.msg-card.custom-card .custom-top{display:flex;align-items:flex-start;gap:.82rem;width:100%;}
+.custom-textarea{width:100%;padding:.75rem .9rem;background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.28);border-radius:10px;font-size:.88rem;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--th);outline:none;resize:none;height:80px;transition:border-color .22s,box-shadow .22s,background .22s;caret-color:var(--gold);line-height:1.55;}
+.custom-textarea:focus{border-color:var(--gold);background:rgba(251,191,36,.065);box-shadow:0 0 0 4px var(--gr);}
+.custom-textarea::placeholder{color:var(--tl);font-style:italic;}
+.char-counter{font-size:.68rem;color:var(--tl);text-align:right;margin-top:.2rem;transition:color .2s;}
+.char-counter.warn{color:var(--gold);}
+.link-box{background:rgba(255,255,255,.04);border:1px dashed rgba(251,191,36,.32);border-radius:12px;padding:.85rem 1rem;font-size:.78rem;color:var(--tm);word-break:break-all;text-align:left;margin-bottom:.72rem;line-height:1.5;}
+
+/* EMOJI PICKER */
+.emoji-label{display:block;text-align:left;font-size:.7rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem;margin-top:.6rem;}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1.6rem;}
+.emoji-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);
+  background:var(--sf);cursor:pointer;font-size:1.15rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+  user-select:none;
+}
+.emoji-btn:hover{transform:scale(1.18);border-color:rgba(251,191,36,.4);background:var(--gd);}
+.emoji-btn.picked{
+  border-color:var(--gold);background:var(--gd);
+  box-shadow:0 0 0 2px var(--gr);
+  transform:scale(1.12);
+}
+.emoji-selected-preview{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.72rem;color:var(--tm);margin-left:.5rem;
+  transition:opacity .2s;
+}
+
+/* VISITOR BADGE */
+.visitor-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(251,191,36,.08);
+  border:1px solid rgba(251,191,36,.22);
+  border-radius:50px;padding:.32rem .9rem;
+  font-size:.72rem;font-weight:600;color:var(--gold);
+  margin-bottom:1.4rem;
+  opacity:0;animation:riseUp .5s ease .4s forwards;
+  backdrop-filter:blur(8px);
+}
+.visitor-badge .vdot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 6px rgba(251,191,36,.8);
+  animation:vblink 2s ease-in-out infinite;
+}
+@keyframes vblink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* CELEBRATION */
+#celebrate{display:none;position:relative;z-index:2;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem 4.5rem;text-align:center;}
+#celebrate.show{display:flex;}
+.float-layer{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.floater{position:absolute;font-size:var(--fs,1.2rem);opacity:0;animation:floatUp var(--dur,9s) var(--delay,0s) ease-in-out infinite;color:var(--gold);text-shadow:0 0 10px rgba(251,191,36,.5);}
+@keyframes floatUp{0%{opacity:0;transform:translateY(30px) scale(.8) rotate(var(--r0,0deg));}15%{opacity:.55;}80%{opacity:.45;}100%{opacity:0;transform:translateY(-130px) scale(1.06) rotate(var(--r1,12deg));}}
+.cel-badge{display:inline-flex;align-items:center;gap:.48rem;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.28);border-radius:50px;padding:.38rem 1.1rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;opacity:0;animation:riseUp .5s cubic-bezier(.16,1,.3,1) .2s forwards;}
+/* mesaj = büyük başlık */
+.cel-msg{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,8vw,5rem);font-weight:700;line-height:1.12;color:var(--th);max-width:820px;margin-bottom:1.4rem;opacity:0;transform:scale(.8);filter:blur(10px);font-style:normal;}
+.cel-msg.go{animation:titleIn 700ms cubic-bezier(.16,1,.3,1) forwards;}
+/* "X sana mesaj gönderdi" = küçük alt yazı */
+.cel-title{font-family:'Inter',sans-serif;font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:500;color:var(--tm);max-width:820px;margin-bottom:2.8rem;opacity:0;transform:scale(1);filter:none;letter-spacing:.01em;}
+.cel-title.go{animation:riseUp 600ms cubic-bezier(.16,1,.3,1) forwards;}
+.cel-title em{font-style:italic;color:var(--gold);-webkit-text-fill-color:unset;background:none;}
+.orn-row{display:flex;align-items:center;gap:.65rem;margin-bottom:1.4rem;opacity:0;}
+.orn-row.go{animation:riseUp .5s ease .15s forwards;}
+.orn-row .line{flex:1;max-width:72px;height:1px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.48),transparent);}
+.orn-row .sym{font-size:.78rem;color:rgba(251,191,36,.7);}
+.cel-actions{display:flex;flex-direction:column;gap:.7rem;max-width:360px;width:100%;opacity:0;transform:translateY(20px);}
+.cel-actions.go{animation:riseUp .5s cubic-bezier(.16,1,.3,1) forwards;}
+
+/* BRAND */
+.brand{position:relative;z-index:2;margin-top:2.2rem;text-align:center;cursor:default;}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;letter-spacing:.04em;color:var(--gold);display:inline-block;transition:text-shadow .35s,letter-spacing .35s;}
+.brand:hover .brand-name{text-shadow:0 0 14px rgba(251,191,36,.72),0 0 34px rgba(251,191,36,.28);letter-spacing:.09em;}
+.brand-sub{display:block;font-size:.69rem;color:var(--tl);margin-top:.22rem;}
+
+/* KEYFRAMES */
+@keyframes titleIn{from{opacity:0;transform:scale(.8);filter:blur(10px);}to{opacity:1;transform:scale(1);filter:blur(0);}}
+@keyframes msgIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes riseUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(16px);background:linear-gradient(135deg,#92400e,#d97706,#fbbf24);color:#1a0f00;padding:.66rem 1.6rem;border-radius:50px;font-size:.86rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:999;white-space:nowrap;box-shadow:0 8px 28px rgba(251,191,36,.44);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:420px){.card{padding:1.8rem 1.2rem;}.card-title{font-size:1.72rem;}.cel-title{font-size:clamp(1.8rem,9vw,2.5rem);}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-grid"></div>
+<div class="bg-sp"></div>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="blob b3"></div><div class="blob b4"></div>
+<canvas id="stars-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- FORM PAGE -->
+<div id="form-page">
+  <div class="card">
+    <span class="card-moon">☽</span>
+    <p class="eyebrow">✦ Ramazan Bayramı ✦</p>
+    <h1 class="card-title">Bayram <span>Mesajı</span> Gönder</h1>
+    <p class="card-sub">Sevdiklerine özel bir kutlama linki hazırla</p>
+    <label class="field-label" for="inp-name">Adın</label>
+    <input class="text-input" id="inp-name" type="text" placeholder="Adını yaz" maxlength="40" autocomplete="off">
+    <div class="section-label">Mesajını seç</div>
+    <span class="emoji-label">Emoji ekle <span class="emoji-selected-preview" id="emoji-preview"></span></span>
+    <div class="emoji-grid" id="emoji-grid">
+      <button class="emoji-btn" data-emoji="🌟"  onclick="pickEmoji(this)" title="Yıldız">🌟</button>
+      <button class="emoji-btn" data-emoji="✨"  onclick="pickEmoji(this)" title="Parıltı">✨</button>
+      <button class="emoji-btn" data-emoji="🌸"  onclick="pickEmoji(this)" title="Çiçek">🌸</button>
+      <button class="emoji-btn" data-emoji="🕌"  onclick="pickEmoji(this)" title="Cami">🕌</button>
+      <button class="emoji-btn" data-emoji="🎉"  onclick="pickEmoji(this)" title="Kutlama">🎉</button>
+      <button class="emoji-btn" data-emoji="💛"  onclick="pickEmoji(this)" title="Kalp">💛</button>
+      <button class="emoji-btn" data-emoji="🌙"  onclick="pickEmoji(this)" title="Ay">🌙</button>
+      <button class="emoji-btn" data-emoji="🌺"  onclick="pickEmoji(this)" title="Hibiskus">🌺</button>
+      <button class="emoji-btn" data-emoji="🎊"  onclick="pickEmoji(this)" title="Konfeti">🎊</button>
+    </div>
+    <div class="msg-list">
+      <div class="msg-card active" data-id="1" onclick="pick(this)">
+        <div class="radio-ring"><div class="radio-dot"></div></div>
+        <div class="msg-body">Bayramın mübarek olsun, kalbin huzurla dolsun.</div>
+      </div>
+      <div class="msg-card" data-id="2" onclick="pick(this)">
+        <div class="radio-ring"><div class="radio-dot"></div></div>
+        <div class="msg-body">Sevdiklerinle birlikte mutlu bir bayram geçirmeni dilerim.</div>
+      </div>
+      <div class="msg-card" data-id="3" onclick="pick(this)">
+        <div class="radio-ring"><div class="radio-dot"></div></div>
+        <div class="msg-body">Bayram sana sağlık, mutluluk ve bereket getirsin.</div>
+      </div>
+      <div class="msg-card custom-card" data-id="custom" onclick="pick(this)">
+        <div class="custom-top">
+          <div class="radio-ring"><div class="radio-dot"></div></div>
+          <div class="msg-body" style="padding-top:1px;">✍️ &nbsp;Kendi mesajını yaz</div>
+        </div>
+        <textarea class="custom-textarea" id="custom-msg" placeholder="Bayram mesajını buraya yaz..." maxlength="200" oninput="updateCounter(this)" onclick="event.stopPropagation();pickById('custom')"></textarea>
+        <div class="char-counter" id="char-counter">0 / 200</div>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="generate()" style="margin-bottom:.72rem;">✨ &nbsp;Link Oluştur</button>
+    <div class="link-result" id="link-result">
+      <div class="link-box" id="link-box"></div>
+      <button class="btn-outline" onclick="copyLink()" style="margin-bottom:.6rem;">📋 &nbsp;Linki Kopyala</button>
+      <button class="btn-wa" onclick="shareWAForm()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.547 4.083 1.502 5.8L.057 23.08c-.073.27.017.554.236.727.146.115.322.173.5.173.086 0 .173-.012.257-.037l5.45-1.42C8.056 23.48 10.007 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.712-.497-5.32-1.44l-.38-.224-3.236.842.872-3.147-.247-.397C2.543 15.846 2 13.972 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp ile Gönder
+      </button>
+    </div>
+  </div>
+  <div class="brand" style="margin-top:1.6rem;">
+    <a href="https://www.instagram.com/miss.codes/" target="_blank" rel="noopener" style="text-decoration:none;">
+      <span class="brand-name">✨ miss.codes</span>
+    </a>
+    <span class="brand-sub">Bu araç miss.codes tarafından geliştirildi.</span>
+  </div>
+</div>
+
+<!-- CELEBRATION PAGE -->
+<div id="celebrate">
+  <div class="float-layer" id="float-layer"></div>
+  <div class="cel-badge">☽ &nbsp;Bayramın Mübarek Olsun&nbsp; ✦</div>
+  <div class="visitor-badge" id="visitor-badge"><span class="vdot"></span><span id="visitor-text">Yükleniyor...</span></div>
+  <p class="cel-msg" id="cel-msg"></p>
+  <div class="orn-row" id="orn-row">
+    <span class="line"></span>
+    <span class="sym">✦</span><span class="sym">☽</span><span class="sym">✦</span>
+    <span class="line"></span>
+  </div>
+  <p class="cel-title" id="cel-title"></p>
+  <div class="cel-actions" id="cel-actions">
+    <button class="btn-outline" onclick="copyURL()">📋 &nbsp;Linki Kopyala</button>
+    <button class="btn-wa" onclick="shareWA()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.547 4.083 1.502 5.8L.057 23.08c-.073.27.017.554.236.727.146.115.322.173.5.173.086 0 .173-.012.257-.037l5.45-1.42C8.056 23.48 10.007 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.712-.497-5.32-1.44l-.38-.224-3.236.842.872-3.147-.247-.397C2.543 15.846 2 13.972 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp ile Gönder
+    </button>
+    <button class="btn-gold" onclick="goHome()">☽ &nbsp;Sen de bayram mesajı oluştur</button>
+  </div>
+  <div class="brand">
+    <a href="https://www.instagram.com/miss.codes/" target="_blank" rel="noopener" style="text-decoration:none;">
+      <span class="brand-name">✨ miss.codes</span>
+    </a>
+    <span class="brand-sub">Bu araç miss.codes tarafından geliştirildi.</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MSGS={1:'Bayramın mübarek olsun, kalbin huzurla dolsun.',2:'Sevdiklerinle birlikte mutlu bir bayram geçirmeni dilerim.',3:'Bayram sana sağlık, mutluluk ve bereket getirsin.'};
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const p=new URLSearchParams(location.search);
+  const isim=p.get('isim'),msgId=p.get('mesaj');
+  const metin=p.get('metin');
+const emoji=p.get('emoji')||'';
+if(isim&&msgId&&(MSGS[msgId]||msgId==='custom')) celebrate(isim,msgId,metin,emoji);
+  else idleStars();
+});
+
+function pick(el){document.querySelectorAll('.msg-card').forEach(c=>c.classList.remove('active'));el.classList.add('active');document.getElementById('link-result').style.display='none';if(el.dataset.id==='custom'){setTimeout(()=>document.getElementById('custom-msg').focus(),50);}}
+function pickById(id){const el=document.querySelector(`.msg-card[data-id="${id}"]`);if(el)pick(el);}
+function activeId(){return document.querySelector('.msg-card.active')?.dataset.id||'1';}
+function updateCounter(ta){const n=ta.value.length;const el=document.getElementById('char-counter');el.textContent=n+' / 200';el.classList.toggle('warn',n>160);}
+function getCustomMsg(){return document.getElementById('custom-msg')?.value.trim()||'';}
+
+function generate(){
+  const name=document.getElementById('inp-name').value.trim();
+  if(!name){showToast('Lütfen adını gir ✨');document.getElementById('inp-name').focus();return;}
+  const id=activeId();
+  let url;
+  if(id==='custom'){
+    const cm=getCustomMsg();
+    if(!cm){showToast('Lütfen mesajını yaz ✍️');document.getElementById('custom-msg').focus();return;}
+    const em2=window._pickedEmoji||''; url=`${location.origin}${location.pathname}?isim=${encodeURIComponent(name)}&mesaj=custom&metin=${encodeURIComponent(cm)}${em2?'&emoji='+encodeURIComponent(em2):''}`;
+  } else {
+    const em3=window._pickedEmoji||''; url=`${location.origin}${location.pathname}?isim=${encodeURIComponent(name)}&mesaj=${id}${em3?'&emoji='+encodeURIComponent(em3):''}`;
+  }
+  document.getElementById('link-box').textContent=url;
+  const res=document.getElementById('link-result');
+  res.style.display='block';res.style.animation='none';void res.offsetWidth;res.style.animation='';
+  showToast('🎉 Bayram mesajın hazır!');
+}
+
+function copyLink(){const l=document.getElementById('link-box').textContent;writeClip(l,'🎉 Bayram mesajın hazır!');}
+function shareWAForm(){const l=document.getElementById('link-box').textContent;if(!l)return;window.open(`https://wa.me/?text=${encodeURIComponent('Sana bir bayram mesajı gönderdim 🎉 Link: '+l)}`,'_blank');}
+function copyURL(){writeClip(location.href,'Link kopyalandı! ✨');}
+function shareWA(){window.open(`https://wa.me/?text=${encodeURIComponent('Sana bir bayram mesajı gönderdim 🎉 Link: '+location.href)}`,'_blank');}
+function goHome(){location.href=location.pathname;}
+
+/* ── EMOJI PICKER ── */
+function pickEmoji(btn){
+  const already = btn.classList.contains('picked');
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('picked'));
+  if(already){
+    window._pickedEmoji='';
+    document.getElementById('emoji-preview').textContent='';
+  } else {
+    btn.classList.add('picked');
+    window._pickedEmoji=btn.dataset.emoji;
+    document.getElementById('emoji-preview').textContent='→ '+btn.dataset.emoji;
+  }
+}
+
+/* ── VISITOR COUNTER ── */
+function updateVisitorCount(){
+  try {
+    const key='vc_'+location.search; // unique per link
+    const raw=localStorage.getItem(key);
+    const prev=raw?parseInt(raw,10):0;
+    const next=prev+1;
+    localStorage.setItem(key,next);
+    const el=document.getElementById('visitor-text');
+    if(el){
+      if(next===1) el.textContent='İlk kez açıldı 🎉';
+      else el.textContent=next+' kişi bu mesajı açtı 👀';
+    }
+  } catch(e){}
+}
+
+function writeClip(txt,msg){navigator.clipboard.writeText(txt).then(()=>showToast(msg)).catch(()=>{const e=document.createElement('textarea');e.value=txt;document.body.appendChild(e);e.select();document.execCommand('copy');document.body.removeChild(e);showToast(msg);});}
+
+let _tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2000);}
+
+function celebrate(isim,msgId,metin,emoji){
+  document.getElementById('form-page').style.display='none';
+  document.getElementById('celebrate').classList.add('show');
+  document.getElementById('cel-title').innerHTML=`<em>${isim}</em> sana bir bayram mesajı gönderdi`;
+  const rawMsg=(msgId==='custom'&&metin)?decodeURIComponent(metin):MSGS[msgId]||''; const em=emoji?decodeURIComponent(emoji):''; document.getElementById('cel-msg').textContent=em?`${em} ${rawMsg}`:rawMsg;
+  buildFloaters();
+  updateVisitorCount();
+  launchConfetti();
+  launchStars();
+  setTimeout(()=>document.getElementById('cel-msg').classList.add('go'),400);
+  setTimeout(()=>document.getElementById('orn-row').classList.add('go'),850);
+  setTimeout(()=>document.getElementById('cel-title').classList.add('go'),1100);
+  setTimeout(()=>document.getElementById('cel-actions').classList.add('go'),1700);
+}
+
+function buildFloaters(){
+  const layer=document.getElementById('float-layer');
+  const syms=['☽','✦','✶','✵','·','☽','✦','✶','✵','☽'];
+  const n=window.innerWidth<500?12:18;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('span');el.className='floater';
+    const x=(4+Math.random()*92).toFixed(1),y=(8+Math.random()*82).toFixed(1);
+    const fs=(.7+Math.random()*1.4).toFixed(1),dur=(7+Math.random()*8).toFixed(1);
+    const del=(Math.random()*7).toFixed(1),r0=(Math.random()*30-15).toFixed(0),r1=(Math.random()*40-20).toFixed(0);
+    el.textContent=syms[i%syms.length];
+    el.style.cssText=`left:${x}%;top:${y}%;--fs:${fs}rem;--dur:${dur}s;--delay:${del}s;--r0:${r0}deg;--r1:${r1}deg;`;
+    layer.appendChild(el);
+  }
+}
+
+function idleStars(){
+  const c=document.getElementById('stars-canvas'),ctx=c.getContext('2d');
+  let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener('resize',rs);
+  const pts=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,a:Math.random(),sp:Math.random()*.006+.002,d:Math.random()>.5?1:-1,gold:Math.random()>.42}));
+  (function loop(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.a+=p.sp*p.d;if(p.a>1||p.a<0)p.d*=-1;ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,Math.PI*2);ctx.fillStyle=p.gold?`rgba(251,191,36,${(p.a*.55).toFixed(2)})`:`rgba(255,255,255,${(p.a*.38).toFixed(2)})`;ctx.fill();});requestAnimationFrame(loop);})();
+}
+
+function launchStars(){
+  const c=document.getElementById('stars-canvas'),ctx=c.getContext('2d');
+  let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener('resize',rs);
+  const SH=['☽','✦','★','✵','✶','·','✦','☽'];
+  const CO=['rgba(251,191,36','rgba(253,211,77','rgba(245,158,11','rgba(254,243,199','rgba(255,255,255','rgba(253,230,138'];
+  const pts=Array.from({length:72},()=>spawn());
+  function spawn(){return{x:Math.random()*(W||800),y:(H||900)+Math.random()*120,vy:-(Math.random()*2.0+1.0),vx:(Math.random()-.5)*1.0,size:Math.random()*18+8,a:Math.random()*.6+.38,rot:Math.random()*Math.PI*2,rsp:(Math.random()-.5)*.05,sh:SH[Math.floor(Math.random()*SH.length)],ci:Math.floor(Math.random()*CO.length),glow:Math.random()>.62};}
+  (function loop(){ctx.clearRect(0,0,W,H);pts.forEach((p,i)=>{p.y+=p.vy;p.x+=p.vx;p.rot+=p.rsp;p.a-=.003;if(p.a<=0||p.y<-70){pts[i]=spawn();return;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.font=`${p.size}px serif`;ctx.globalAlpha=p.a;if(p.glow){ctx.shadowColor='#fbbf24';ctx.shadowBlur=14;}ctx.fillStyle=`${CO[p.ci]},${p.a.toFixed(2)})`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.sh,0,0);ctx.restore();});requestAnimationFrame(loop);})();
+}
+
+function launchConfetti(){
+  const c=document.getElementById('confetti-canvas'),ctx=c.getContext('2d');
+  let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener('resize',rs);
+  const CO=['#FBBF24','#F59E0B','#D97706','#FDE68A','#FEF3C7','#FBCFE8','#F9A8D4','#FEC8D8','#FFDDE8','#BAE6FD','#93C5FD','#C7D2FE','#BFDBFE','#ffffff','#f0f9ff'];
+  const pieces=Array.from({length:200},()=>mk(true));
+  function mk(init){return{x:Math.random()*(W||800),y:init?-(Math.random()*700):-14,w:Math.random()*9+4,h:Math.random()*5+2.5,col:CO[Math.floor(Math.random()*CO.length)],rot:Math.random()*Math.PI*2,rsp:(Math.random()-.5)*.13,vy:Math.random()*2.4+1.1,vx:(Math.random()-.5)*1.5,isMoon:Math.random()>.91,isCirc:Math.random()>.56,glow:Math.random()>.76,ms:Math.random()*13+7};}
+  const START=performance.now(),TOTAL=5000,FADE=1400;
+  (function loop(now){
+    const el=now-START,ga=el<TOTAL-FADE?1:Math.max(0,1-(el-(TOTAL-FADE))/FADE);
+    if(ga<=0){ctx.clearRect(0,0,W,H);return;}
+    ctx.clearRect(0,0,W,H);
+    pieces.forEach((p,i)=>{p.y+=p.vy;p.x+=p.vx;p.rot+=p.rsp;if(p.y>H+18){pieces[i]=mk(false);return;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=ga*(p.glow?1:.80);if(p.glow){ctx.shadowColor=p.col;ctx.shadowBlur=8;}ctx.fillStyle=p.col;if(p.isMoon){ctx.font=`${p.ms}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('☽',0,0);}else if(p.isCirc){ctx.beginPath();ctx.arc(0,0,p.w/2,0,Math.PI*2);ctx.fill();}else{ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}ctx.restore();});
+    requestAnimationFrame(loop);
+  })(performance.now());
+}
+</script>
+</body>
+</html>

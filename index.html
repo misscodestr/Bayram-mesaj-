@@ -152,6 +152,30 @@ body{font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;color:var
 @keyframes riseUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 
 /* TOAST */
+/* VIEW COUNTER BADGE */
+.view-counter{
+  position:fixed;top:1rem;left:1rem;z-index:50;
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(251,191,36,.22);
+  border-radius:50px;
+  padding:.38rem .9rem;
+  font-family:'Inter',sans-serif;
+  font-size:.72rem;font-weight:600;
+  color:var(--gold);
+  opacity:0;
+  animation:riseUp .6s ease .8s forwards;
+  pointer-events:none;
+  white-space:nowrap;
+}
+.view-counter .vc-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 6px rgba(251,191,36,.8);
+  animation:vblink 2s ease-in-out infinite;
+  flex-shrink:0;
+}
 .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(16px);background:linear-gradient(135deg,#92400e,#d97706,#fbbf24);color:#1a0f00;padding:.66rem 1.6rem;border-radius:50px;font-size:.86rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:999;white-space:nowrap;box-shadow:0 8px 28px rgba(251,191,36,.44);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
@@ -166,6 +190,12 @@ body{font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;color:var
 <div class="blob b3"></div><div class="blob b4"></div>
 <canvas id="stars-canvas"></canvas>
 <canvas id="confetti-canvas"></canvas>
+
+<!-- VIEW COUNTER -->
+<div class="view-counter" id="view-counter">
+  <span class="vc-dot"></span>
+  <span id="vc-text">—</span>
+</div>
 
 <!-- FORM PAGE -->
 <div id="form-page">
